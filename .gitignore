@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.env
+oauth_tokens.json
+*.duckdb
+*.duckdb.wal
+logs/
