@@ -9,6 +9,8 @@ BASE_DIR = Path(__file__).resolve().parent
 DB_FILE = BASE_DIR / "database" / "idealo_data.duckdb"
 ENRICHED_CSV_FILE = BASE_DIR / "database" / "enriched_products.csv"
 LOGS_DIR = BASE_DIR / "logs"
+LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
+LOG_FILE = LOGS_DIR / os.getenv("LOG_FILE", "app.log")
 
 # === LLM Provider (Provider-Agnostic OpenAI SDK) ===
 LLM_BASE_URL = os.getenv(

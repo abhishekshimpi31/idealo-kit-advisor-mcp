@@ -4,7 +4,7 @@ import config
 
 
 def get_logger(name: str) -> logging.Logger:
-    config.LOG_DIR.mkdir(parents=True, exist_ok=True)
+    config.LOGS_DIR.mkdir(parents=True, exist_ok=True)
 
     logger = logging.getLogger(name)
     if logger.handlers:
