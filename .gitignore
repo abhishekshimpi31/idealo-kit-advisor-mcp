@@ -5,3 +5,4 @@ oauth_tokens.json
 *.duckdb
 *.duckdb.wal
 logs/
+*.csv

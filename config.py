@@ -26,6 +26,8 @@ LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
 # App Defaults
 DEFAULT_COUNTRY = os.getenv("DEFAULT_COUNTRY", "DE")
 
+PRODUCTS_PER_QUERY = int(os.getenv("PRODUCTS_PER_QUERY", "4"))
+
 # Batch Ingestion Settings
 RATE_LIMIT_DELAY = float(os.getenv("RATE_LIMIT_DELAY", "0.5"))  # Stay under 3 req/s
 
