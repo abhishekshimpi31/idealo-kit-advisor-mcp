@@ -6,3 +6,4 @@ oauth_tokens.json
 *.duckdb.wal
 logs/
 *.csv
+qdrant_data/

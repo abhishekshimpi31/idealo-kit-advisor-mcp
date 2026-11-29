@@ -25,9 +25,7 @@ LLM_MAX_RETRIES = int(os.getenv("LLM_MAX_RETRIES", "4"))
 # === Offline Retrieval (Qdrant + FastEmbed) ===
 QDRANT_PATH = BASE_DIR / os.getenv("QDRANT_PATH", "qdrant_data")
 QDRANT_COLLECTION = os.getenv("QDRANT_COLLECTION", "idealo_products")
-FASTEMBED_MODEL = os.getenv("FASTEMBED_MODEL", "intfloat/multilingual-e5-small")
-FASTEMBED_CACHE_DIR = BASE_DIR / os.getenv("FASTEMBED_CACHE_DIR", "models")
-FASTEMBED_LOCAL_ONLY = os.getenv("FASTEMBED_LOCAL_ONLY", "false").lower() == "true"
+OLLAMA_EMBED_MODEL = os.getenv("OLLAMA_EMBED_MODEL", "bge-m3")
 
 # === DuckDB Hard Sandbox ===
 SQL_MAX_ROWS = int(os.getenv("SQL_MAX_ROWS", "20"))
