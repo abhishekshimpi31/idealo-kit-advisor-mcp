@@ -6,6 +6,7 @@ from agents.session_state import ProductCandidate, SessionState
 from agents.sql_agent import generate_sql_query
 from database.qdrant_sandbox import run_readonly_vector_search
 from database.sql_sandbox import run_readonly_sql
+from agents.guardrails import evaluate_user_input
 from finance.budget_buffer import (
     calculate_budget_buffer,
     rank_candidates_by_budget_and_relevance,
@@ -149,7 +150,16 @@ def _fetch_complementary_items(
 
 def handle_turn(user_message: str, state: SessionState) -> str:
     # 1. Route & update SessionState
-    decision = route_user_message(user_message, state)
+
+    gate = evaluate_user_input(user_message)
+    if not gate.allowed:
+        log.warning("Input blocked | category=%s | events=%s", gate.category, gate.events)
+        return gate.refusal_message or "I cannot process that request."
+
+    clean_message = gate.sanitized_text
+
+    # 2. Route the cleaned message
+    decision = route_user_message(clean_message, state)
     log.info(
         "Router decision: intent=%s | category=%s | budget=%s",
         decision.intent,
