@@ -1,7 +1,9 @@
+from dotenv import load_dotenv
 import gradio as gr
 
 from agents.orchestrator import handle_turn
 from agents.session_state import KitItem, SessionState
+load_dotenv()
 
 
 def _render_state_markdown(state: SessionState) -> str:

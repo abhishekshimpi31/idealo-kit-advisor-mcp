@@ -1,18 +1,21 @@
-from openai import APIError, OpenAI, RateLimitError
+from functools import lru_cache
+from langsmith.wrappers import wrap_openai
+from openai import APIError, AsyncOpenAI, OpenAI, RateLimitError
 from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
 
 import config
 
-_client: OpenAI | None = None
 
-
+@lru_cache(maxsize=1)
 def get_llm_client() -> OpenAI:
-    global _client
-    if _client is None:
-        if not config.LLM_API_KEY:
-            raise RuntimeError("LLM_API_KEY is missing in .env.")
-        _client = OpenAI(base_url=config.LLM_BASE_URL, api_key=config.LLM_API_KEY)
-    return _client
+    client = OpenAI(api_key=config.LLM_API_KEY, base_url=config.LLM_BASE_URL)
+    return wrap_openai(client)
+
+
+@lru_cache(maxsize=1)
+def get_async_llm_client() -> AsyncOpenAI:
+    client = AsyncOpenAI(api_key=config.LLM_API_KEY, base_url=config.LLM_BASE_URL)
+    return wrap_openai(client)
 
 
 llm_retry = retry(

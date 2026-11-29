@@ -13,6 +13,7 @@ from finance.budget_buffer import (
 )
 from finance.kit_planner import build_staged_kit_plan
 from logger import get_logger
+from langsmith import traceable
 
 log = get_logger(__name__)
 
@@ -22,7 +23,7 @@ COMPLEMENTARY_TYPES: dict[str, list[str]] = {
     "pc_building": ["cpu", "motherboard", "ram", "ssd_storage", "psu"],
 }
 
-
+@traceable(name="duckdb_parent_hydration", run_type="retriever")
 def _hydrate_parent_records(
     product_refs: list[str],
     scores_by_ref: dict[str, float] | None = None,
@@ -103,7 +104,7 @@ def _hydrate_parent_records(
         )
     return hydrated
 
-
+@traceable(name="fetch_complementary_items", run_type="retriever")
 def _fetch_complementary_items(
     category: str | None,
     preferred_brands: list[str] | None = None,
@@ -147,7 +148,7 @@ def _fetch_complementary_items(
     refs = [r["product_ref"] for r in res["rows"] if r.get("product_ref")]
     return _hydrate_parent_records(refs)
 
-
+@traceable(name="idealo_advisor_turn", run_type="chain")
 def handle_turn(user_message: str, state: SessionState) -> str:
     # 1. Route & update SessionState
 

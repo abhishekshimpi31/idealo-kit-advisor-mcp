@@ -3,6 +3,7 @@ import unicodedata
 from dataclasses import dataclass, field
 from typing import Literal
 
+from langsmith import traceable
 from pydantic import BaseModel, Field
 
 import config
@@ -108,7 +109,7 @@ def _run_semantic_check(sanitized_text: str) -> SemanticGuardrailVerdict:
         return SemanticGuardrailVerdict(allowed=True, category="safe", reason="fallback_allow")
     return parsed
 
-
+@traceable(name="input_guardrail_gate", run_type="chain")
 def evaluate_user_input(user_message: str, use_llm_gate: bool = True) -> InputGuardrailResult:
     """
     Main Pre-Retrieval Entry Gate.
