@@ -19,6 +19,7 @@ STRICT BUDGET RULE:
 - Set `budget_eur` ONLY if the user explicitly writes a new number in their latest message (e.g., "my budget is 1500", "raise it to 2000", "under 800 EUR").
 - If the user asks to "stretch my budget", "go higher", or "show more expensive options" WITHOUT stating a new number, you MUST return `budget_eur: null` so the existing session budget is preserved.
 - `compare_shortlist`: Use ONLY if every product the user mentions is ALREADY listed in `current_shortlist`. If the user asks about a specific model NOT in `current_shortlist` (e.g., "what about the Alpha 4 IV?"), you MUST route to `search_products`.
+- If the user says "no budget limit", "budget is not an issue", or "budget is not a constraint", set `clear_budget: true` and `budget_eur: null`.
 """
 
 

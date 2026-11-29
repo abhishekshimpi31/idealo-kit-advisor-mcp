@@ -32,23 +32,32 @@ class RouterDecision(BaseModel):
     intent: Literal["search_products", "compare_shortlist", "plan_kit", "setup_advice", "chitchat"]
     category: Literal["camera", "pc_building", "home_espresso"] | None = None
     budget_eur: float | None = Field(default=None, description="Explicit budget in EUR if mentioned.")
-    monthly_savings_eur: float | None = Field(
-        default=None, description="Monthly savings amount in EUR if mentioned."
+    clear_budget: bool = Field(
+        default=False,
+        description="Set True ONLY if the user explicitly says budget is not a constraint / no budget limit.",
     )
-    use_case: str | None = Field(default=None, description="Concise use-case phrase for hybrid search.")
+    monthly_savings_eur: float | None = Field(default=None)
+    use_case: str | None = Field(default=None)
     preferred_brands: list[str] | None = None
     owned_gear: list[str] | None = None
     search_query_rewrite: str | None = Field(
         default=None,
-        description="Clean English/technical search query combining user intent and use case for Qdrant.",
+        description="Clean technical search query resolving pronouns like 'both' using recent chat history.",
     )
 
 
 @llm_retry
 def route_user_message(user_message: str, state: SessionState) -> RouterDecision:
     client = get_llm_client()
+    
+    recent_history = "\n".join(
+        f"{m.role.upper()}: {m.content[:400]}"
+        for m in state.history[-4:]
+    ) or "None"
+
     user_content = (
         f"CURRENT SESSION STATE:\n{state.to_prompt_context()}\n\n"
+        f"RECENT CONVERSATION:\n{recent_history}\n\n"
         f"USER MESSAGE:\n{user_message}"
     )
 
@@ -56,12 +65,9 @@ def route_user_message(user_message: str, state: SessionState) -> RouterDecision
         model=config.LLM_FAST_MODEL,
         temperature=0.0,
         messages=[
-            {"role": "system", "content": ROUTER_SYSTEM_PROMPT},
+            {"role": "system", "content": get_router_system_prompt()},
             {"role": "user", "content": user_content},
         ],
         response_format=RouterDecision,
     )
-    parsed = completion.choices[0].message.parsed
-    if parsed is None:
-        return RouterDecision(intent="chitchat")
-    return parsed
+    return completion.choices[0].message.parsed or RouterDecision(intent="chitchat")

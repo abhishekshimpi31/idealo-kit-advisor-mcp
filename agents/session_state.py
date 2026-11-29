@@ -54,11 +54,40 @@ class SessionState(BaseModel):
         if len(self.history) > max_turns:
             self.history = self.history[-max_turns:]
 
-    def update_constraints(self, **kwargs: Any) -> None:
-        """Update non-None user constraints without wiping existing values."""
-        for key, value in kwargs.items():
-            if value is not None and hasattr(self, key):
-                setattr(self, key, value)
+    def update_constraints(
+    self,
+    category: str | None = None,
+    budget_eur: float | None = None,
+    clear_budget: bool = False,
+    monthly_savings_eur: float | None = None,
+    use_case: str | None = None,
+    preferred_brands: list[str] | None = None,
+    owned_gear: list[str] | None = None,
+) -> None:
+        # Reset category-specific state when switching domains (e.g. home_espresso -> pc_building)
+        if category and self.category and category != self.category:
+            self.budget_eur = None
+            self.monthly_savings_eur = None
+            self.use_case = None
+            self.preferred_brands = []
+            self.shortlist = []
+            self.active_kit = []
+            self.mode = "discovery"
+
+        if category is not None:
+            self.category = category
+        if clear_budget:
+            self.budget_eur = None
+        elif budget_eur is not None:
+            self.budget_eur = budget_eur
+        if monthly_savings_eur is not None:
+            self.monthly_savings_eur = monthly_savings_eur
+        if use_case is not None:
+            self.use_case = use_case
+        if preferred_brands is not None:
+            self.preferred_brands = preferred_brands
+        if owned_gear is not None:
+            self.owned_gear = owned_gear
 
     def kit_total_eur(self) -> float:
         return round(sum(item.price_eur for item in self.active_kit), 2)

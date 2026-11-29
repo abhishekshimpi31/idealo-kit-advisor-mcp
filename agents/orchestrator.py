@@ -171,6 +171,7 @@ def handle_turn(user_message: str, state: SessionState) -> str:
     state.update_constraints(
         category=decision.category,
         budget_eur=decision.budget_eur,
+        clear_budget=decision.clear_budget,
         monthly_savings_eur=decision.monthly_savings_eur,
         use_case=decision.use_case,
         preferred_brands=decision.preferred_brands,
