@@ -1,0 +1,96 @@
+{
+  "timestamp_utc": "2026-11-29T14:29:39.045696+00:00",
+  "total": 3,
+  "passed": 3,
+  "results": [
+    {
+      "id": "cam_01",
+      "slice": "camera",
+      "passed": true,
+      "router_ok": true,
+      "sql_ok": true,
+      "retrieval_ok": true,
+      "elapsed_s": 7.22,
+      "failures": [],
+      "details": {
+        "router": {
+          "intent": "search_products",
+          "category": "camera",
+          "budget_eur": 800.0,
+          "monthly_savings_eur": null,
+          "use_case": "street photography",
+          "preferred_brands": null,
+          "owned_gear": null,
+          "search_query_rewrite": "compact mirrorless camera for street photography"
+        },
+        "sql": "SELECT e.product_ref, e.name_clean, e.brand, e.product_type, c.price_eur, ph.min_price_30d_eur FROM products_enriched e INNER JOIN products_cleaned c ON e.product_ref = c.product_ref LEFT JOIN price_history ph ON e.product_ref = ph.product_ref WHERE e.category = 'camera' AND e.product_type IN ('camera_body', 'camera_kit') AND c.price_eur IS NOT NULL AND c.price_eur <= 920.0 ORDER BY c.price_eur ASC LIMIT 20",
+        "sql_count": 4,
+        "top_3": [
+          "[in_budget] Canon EOS R50 (€599.00, camera_kit)",
+          "[in_budget] Sony Alpha 6400 (€577.17, camera_body)",
+          "[stretch] Fujifilm X-M5 (€869.00, camera_kit)"
+        ]
+      }
+    },
+    {
+      "id": "cam_02",
+      "slice": "camera",
+      "passed": true,
+      "router_ok": true,
+      "sql_ok": true,
+      "retrieval_ok": true,
+      "elapsed_s": 5.69,
+      "failures": [],
+      "details": {
+        "router": {
+          "intent": "search_products",
+          "category": "camera",
+          "budget_eur": 450.0,
+          "monthly_savings_eur": null,
+          "use_case": "portraits",
+          "preferred_brands": [
+            "Sony"
+          ],
+          "owned_gear": null,
+          "search_query_rewrite": "Sony fast prime lens for portraits under 450 eur"
+        },
+        "sql": "SELECT e.product_ref, e.name_clean, e.brand, e.product_type, c.price_eur, ph.min_price_30d_eur FROM products_enriched e INNER JOIN products_cleaned c ON e.product_ref = c.product_ref LEFT JOIN price_history ph ON e.product_ref = ph.product_ref WHERE e.category = 'camera' AND e.product_type = 'lens' AND e.brand ILIKE 'sony' AND c.price_eur IS NOT NULL AND c.price_eur <= 517.5 LIMIT 20",
+        "sql_count": 3,
+        "top_3": [
+          "[in_budget] Sony FE 50mm f1.8 (SEL-50F18F) (€129.00, lens)",
+          "[in_budget] Sony FE 35mm f1.8 (€400.00, lens)",
+          "[in_budget] Sony E 35mm f1.8 OSS (SEL-35F18) (€293.00, lens)"
+        ]
+      }
+    },
+    {
+      "id": "cam_03",
+      "slice": "camera",
+      "passed": true,
+      "router_ok": true,
+      "sql_ok": true,
+      "retrieval_ok": true,
+      "elapsed_s": 2.08,
+      "failures": [],
+      "details": {
+        "router": {
+          "intent": "search_products",
+          "category": "camera",
+          "budget_eur": 200.0,
+          "monthly_savings_eur": null,
+          "use_case": "fast UHS-II SD card for 4K video",
+          "preferred_brands": null,
+          "owned_gear": null,
+          "search_query_rewrite": "fast UHS-II SD card for 4K video recording"
+        },
+        "sql": "SELECT e.product_ref, e.name_clean, e.brand, e.product_type, c.price_eur, ph.min_price_30d_eur FROM products_enriched e INNER JOIN products_cleaned c ON e.product_ref = c.product_ref LEFT JOIN price_history ph ON e.product_ref = ph.product_ref WHERE e.category = 'camera' AND e.product_type = 'sd_card' AND c.price_eur <= 240.0 AND (e.name_clean ILIKE '%UHS-II%' OR e.use_cases_json ILIKE '%4k%') ORDER BY c.price_eur ASC LIMIT 20",
+        "sql_count": 4,
+        "top_3": [
+          "[in_budget] SanDisk Extreme PRO UHS II V60 280MB/s (SDSDXEP-GN4IN) (€158.06, sd_card)",
+          "[in_budget] Lexar Professional Gold UHS-II U3 V60 microSDXC (€89.90, sd_card)",
+          "[in_budget] Lexar Professional 1800x SDXC (€189.00, sd_card)"
+        ]
+      }
+    }
+  ]
+}
