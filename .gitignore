@@ -7,3 +7,4 @@ oauth_tokens.json
 logs/
 *.csv
 qdrant_data/
+semantic_model.json
