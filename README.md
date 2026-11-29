@@ -25,7 +25,6 @@ Instead of acting as a basic single-item search wrapper, this system builds comp
 
 ## System Architecture & Pipeline Flow
 
-```text
                     ┌──────────────────────────────────────────────┐
                     │       idealo MCP Server (OAuth 2.0 / HTTP)   │
                     └──────────────────────┬───────────────────────┘
@@ -94,6 +93,9 @@ Instead of acting as a basic single-item search wrapper, this system builds comp
                                  [Gradio Chat Response]                          [Observability & Eval]
                                                                                  (LangSmith + Ragas v0.4)
 
+
+
+## Folder Structure
 
 idealo-kit-advisor-mcp/
 ├── app.py                        # Gradio web chat interface
