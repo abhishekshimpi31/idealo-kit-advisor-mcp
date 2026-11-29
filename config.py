@@ -18,6 +18,7 @@ LLM_BASE_URL = os.getenv(
 )
 LLM_API_KEY = os.getenv("LLM_API_KEY", "")
 LLM_FAST_MODEL = os.getenv("LLM_FAST_MODEL", "gemini-3.5-flash-lite")
+LLM_SMART_MODEL = os.getenv("LLM_SMART_MODEL", LLM_FAST_MODEL)
 LLM_ADVISOR_MODEL = os.getenv("LLM_ADVISOR_MODEL", "gemini-3.8-flash")
 LLM_TEMPERATURE = float(os.getenv("LLM_TEMPERATURE", "0.1"))
 LLM_MAX_RETRIES = int(os.getenv("LLM_MAX_RETRIES", "4"))

@@ -8,3 +8,4 @@ logs/
 *.csv
 qdrant_data/
 semantic_model.json
+export_validation_csv.py
