@@ -5,6 +5,7 @@ from agents.llm_client import get_llm_client, llm_retry
 from agents.session_state import SessionState
 from database.generate_semantic_model import load_semantic_model_for_prompt
 from finance.budget_buffer import BudgetWindow
+from prompts.sql_agent_prompt import get_sql_agent_system_prompt
 
 
 class SQLPlan(BaseModel):
@@ -21,13 +22,15 @@ def generate_sql_query(
     client = get_llm_client()
     semantic_schema = load_semantic_model_for_prompt(category=state.category)
 
-    system_prompt = (
-        "You are a strict DuckDB SQL generator for a German (DE) product catalog.\n"
-        "Follow the schema, valid enum values, and rules below verbatim.\n"
-        "Always LEFT JOIN price_history ph ON e.product_ref = ph.product_ref and select "
-        "`ph.min_price_30d_eur` so downstream financial logic can detect 30-day dips.\n\n"
-        f"{semantic_schema}"
-    )
+    system_prompt = get_sql_agent_system_prompt(semantic_schema_json=semantic_schema)
+
+    # system_prompt = (
+    #     "You are a strict DuckDB SQL generator for a German (DE) product catalog.\n"
+    #     "Follow the schema, valid enum values, and rules below verbatim.\n"
+    #     "Always LEFT JOIN price_history ph ON e.product_ref = ph.product_ref and select "
+    #     "`ph.min_price_30d_eur` so downstream financial logic can detect 30-day dips.\n\n"
+    #     f"{semantic_schema}"
+    # )
 
     budget_note = (
         f"Target budget: €{budget_window.budget_eur:,.2f} | "
