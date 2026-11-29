@@ -97,6 +97,8 @@ Instead of acting as a basic single-item search wrapper, this system builds comp
 
 ## Folder Structure
 
+```text
+
 idealo-kit-advisor-mcp/
 ├── app.py                        # Gradio web chat interface
 ├── config.py                     # Centralized env vars, model names, paths, and constants
@@ -135,3 +137,5 @@ idealo-kit-advisor-mcp/
 └── tests/
     ├── eval_golden_set.py        # Automated multi-turn regression suite
     └── test_input_guardrails.py  # Input gatekeeper unit tests
+
+```
